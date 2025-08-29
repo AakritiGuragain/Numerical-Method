@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Flow Diagram</title>
+
+    <style>
+        /* General styling for the body and container to center and structure */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Full viewport height */
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        .diagram-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px; /* Space between main sections */
+        }
+
+        /* Styling for the boxes */
+        .box {
+            background-color: #2196F3; /* Blue */
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 16px;
+            min-width: 150px; /* Ensure consistent width */
+            box-sizing: border-box; /* Include padding in width/height */
+        }
+
+        .box span {
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        /* Top Process Flow Styling */
+        .process-flow {
+            display: flex;
+            align-items: center;
+            gap: 20px; /* Space between boxes and arrows */
+        }
+
+        /* Arrows Styling */
+        .arrow {
+            width: 30px; /* Default width for horizontal arrows */
+            height: 3px;
+            background-color: #333;
+            position: relative;
+        }
+
+        .horizontal-arrow::after {
+            content: '';
+            position: absolute;
+            right: -2px;
+            top: -5px;
+            width: 0;
+            height: 0;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            border-left: 10px solid #333;
+        }
+
+        .vertical-arrow-down {
+            width: 3px;
+            height: 50px; /* Length of the vertical arrow */
+            background-color: #333;
+            position: relative;
+            margin-top: -15px; /* Adjust vertical positioning */
+            margin-bottom: -15px;
+        }
+
+        .vertical-arrow-down::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: -5px;
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 10px solid #333;
+        }
+
+        /* Specific styling for the top Data Collection box to remove previous dashed circle */
+        #data-collection-top {
+            border: none; /* Ensure no border is applied */
+            outline: none; /* Remove any outline */
+            box-shadow: none; /* Remove any shadow that might look like an outline */
+            border-radius: 8px; /* Default box radius */
+            /* This ensures it looks consistent with other boxes now */
+            background-color: #2196F3; /* Make sure it's the same blue */
+        }
+
+        /* Detailed Data Collection Section Styling */
+        .detailed-data-collection {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        #data-collection-bottom {
+            margin-top: 10px; /* Space after vertical arrow */
+        }
+
+        .split-branches {
+            display: flex;
+            justify-content: center;
+            gap: 60px; /* Space between the two branches */
+            margin-top: 20px;
+        }
+
+        .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        .branch .content-box {
+             display: flex;
+             flex-direction: column;
+             align-items: center;
+             gap: 10px;
+        }
+
+        .branch-arrow-left, .branch-arrow-right {
+            width: 3px;
+            height: 30px; /* Length of branch arrows */
+            background-color: #333;
+            position: relative;
+            transform-origin: bottom; /* For rotation */
+        }
+
+        .branch-arrow-left {
+            transform: rotate(-30deg); /* Adjust angle as needed for the curve */
+            margin-bottom: -25px; /* Pull arrow closer to main box */
+            margin-right: 80px; /* Push it left */
+        }
+        .branch-arrow-left::after {
+            content: '';
+            position: absolute;
+            top: -2px; /* Pointing towards the LTTP box */
+            left: -5px;
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 10px solid #333; /* Arrowhead pointing up */
+            transform: rotate(30deg); /* Adjust arrowhead rotation relative to arrow */
+            transform-origin: bottom;
+        }
+
+        .branch-arrow-right {
+            transform: rotate(30deg); /* Adjust angle as needed for the curve */
+            margin-bottom: -25px; /* Pull arrow closer to main box */
+            margin-left: 80px; /* Push it right */
+        }
+        .branch-arrow-right::after {
+            content: '';
+            position: absolute;
+            top: -2px; /* Pointing towards the LTTP box */
+            left: -5px;
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 10px solid #333; /* Arrowhead pointing up */
+            transform: rotate(-30deg); /* Adjust arrowhead rotation relative to arrow */
+            transform-origin: bottom;
+        }
+
+        .sub-box {
+            background-color: #4CAF50; /* Green for sub-boxes */
+            padding: 10px 20px;
+            font-size: 14px;
+            margin-top: 30px; /* Space from the branch arrow */
+        }
+
+        .sub-points {
+            list-style: none; /* Remove default bullet points */
+            padding: 0;
+            margin: 10px 0 0 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px; /* Space between points */
+        }
+
+        .sub-points li {
+            width: 8px;
+            height: 8px;
+            background-color: #888; /* Gray for the points */
+            border-radius: 50%; /* Make them circles */
+            border: 1px dashed #888; /* Dashed border for the points */
+            box-sizing: border-box;
+            background-clip: content-box; /* Ensures the dashed border is visible around solid background */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="diagram-container">
+
+        <div class="process-flow">
+            <div class="box" id="data-collection-top">
+                <span>1.</span> Data Collection
+            </div>
+            <div class="arrow horizontal-arrow"></div>
+            <div class="box" id="data-preparation">
+                <span>2.</span> Data Preparation
+            </div>
+            <div class="arrow horizontal-arrow"></div>
+            <div class="box" id="data-modeling">
+                <span>3.</span> Data Modeling
+            </div>
+        </div>
+
+        <div class="arrow vertical-arrow-down"></div>
+
+        <div class="detailed-data-collection">
+            <div class="box" id="data-collection-bottom">
+                Data Collection
+            </div>
+
+            <div class="split-branches">
+                <div class="branch">
+                    <div class="arrow branch-arrow-left"></div>
+                    <div class="content-box">
+                        <div class="box sub-box">LTTP Weather Data</div>
+                        <ul class="sub-points">
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="branch">
+                    <div class="arrow branch-arrow-right"></div>
+                    <div class="content-box">
+                        <div class="box sub-box">LTTP Road Data</div>
+                        <ul class="sub-points">
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
